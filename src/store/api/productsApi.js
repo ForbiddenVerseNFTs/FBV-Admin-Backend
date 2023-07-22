@@ -4,11 +4,11 @@ import apiWrapper from "./wrapper"
 export const productsApi = createApi({
   reducerPath: "productsApi",
   baseQuery: apiWrapper,
-  tagTypes: ["ProductsList", "ProductById", "UpdateOrder"],
+  tagTypes: ["ProductsList", "ProductById", "UpdateOrder", "CreateProduct"],
   endpoints: (builder) => ({
     getProducts: builder.query({
       query: ({ page, search, filter }) => {
-        let url = `/products?limit=10&sort=-createdAt`
+        let url = `/products/admin?limit=10&sort=-createdAt`
         if (page) {
           url += `&page=${page}`
         }
@@ -32,7 +32,7 @@ export const productsApi = createApi({
     getProductsById: builder.query({
       query: ({ id }) => {
         return {
-          url: `/products/${id}`,
+          url: `/products/${id}/admin`,
           method: "GET",
         }
       },
@@ -52,7 +52,7 @@ export const productsApi = createApi({
           body: data,
         }
       },
-      invalidatesTags: ["CreateProduct"],
+      invalidatesTags: ["ProductsList", "ProductById"],
       transformResponse: (response) => {
         return response
       },
@@ -68,7 +68,7 @@ export const productsApi = createApi({
           body: data,
         }
       },
-      invalidatesTags: ["ProductById"],
+      invalidatesTags: ["ProductById", "ProductsList"],
       transformResponse: (response) => {
         return response
       },

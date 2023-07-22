@@ -8,7 +8,7 @@ const ImageWithFallback = (props) => {
   return (
     <Image
       {...rest}
-      src={`https://assets.forbiddenverse.world/${imgSrc}`}
+      src={imgSrc}
       onError={() => {
         setImgSrc(fallbackSrc)
       }}

@@ -7,7 +7,7 @@ export default function Dashboard() {
         <div className="mb-1 w-full">
           <div className="mb-4">
             <h1 className="text-xl font-semibold text-gray-900 dark:text-white sm:text-2xl">
-              This is the db page.
+              Dashboard Page
             </h1>
           </div>
         </div>
