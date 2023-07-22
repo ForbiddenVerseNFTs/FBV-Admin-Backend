@@ -13,8 +13,11 @@ export default function CreateProduct() {
   const [createProduct] = useCreateProductMutation()
   const router = useRouter()
   const handleProductCreate = (data) => {
-    data.sizes = data.sizes.split(",")
-    console.log(data)
+    if (data.sizes) {
+      data.sizes = data.sizes.split(",")
+    } else {
+      data.sizes = []
+    }
     createProduct(data)
       .unwrap()
       .then(() => {

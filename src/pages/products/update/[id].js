@@ -27,7 +27,7 @@ export default function ViewOrder() {
     const formData = {
       name: items.name,
       description: items.description,
-      sizes: items.sizes.split(","),
+      sizes: [],
       category: items.category,
       isSale: items.isSale,
       image: items.image,
@@ -37,7 +37,11 @@ export default function ViewOrder() {
       currency: items.currency,
       shipping: items.shipping,
     }
-    console.log(formData)
+    if (data.sizes) {
+      data.sizes = data.sizes.split(",")
+    } else {
+      data.sizes = []
+    }
     updateProduct({
       id: String(id),
       data: formData,
