@@ -20,7 +20,7 @@ const CustomSelect = ({
         disabled={disabled}
         name={name}
         className={`
-        outline-none shadow-none focus:ring-0 border-2 p-3
+        outline-none shadow-none  border-gray-300 focus:outline-none focus:ring-0 border-[1px] p-3 h-[50px]
          ${
            errorMessage
              ? "!border-red-600 focus:!border-red-600 hover:border-red-600"

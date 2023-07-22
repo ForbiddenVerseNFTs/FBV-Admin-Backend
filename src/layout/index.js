@@ -1,24 +1,28 @@
-import Topbar from "@/src/components/navbar"
-import SideMenu from "@/src/components/sidebar"
+import React from "react"
 
-const Layout = function ({ children }) {
+import { Breadcrumb, Layout, Menu, theme } from "antd"
+import Topbar from "../components/navbar"
+import Sidebar from "../components/sidebar"
+import Link from "next/link"
+import Head from "next/head"
+const { Content } = Layout
+
+const AppLayout = ({ children, title }) => {
   return (
-    <>
+    <Layout className="h-screen">
+      <Head>
+        <title>{title}</title>
+      </Head>
       <Topbar />
-      <div className="flex items-start">
-        <SideMenu />
-        <MainContent>{children}</MainContent>
-      </div>
-    </>
+      <Layout>
+        <Sidebar />
+        <Layout>
+          <Content className="p-8 m-0 min-h-[280px] h-100% overflow-scroll">
+            {children}
+          </Content>
+        </Layout>
+      </Layout>
+    </Layout>
   )
 }
-
-const MainContent = function ({ children, isFooter }) {
-  return (
-    <main className="relative h-full w-full overflow-y-auto bg-gray-50 dark:bg-gray-900">
-      {children}
-    </main>
-  )
-}
-
-export default Layout
+export default AppLayout

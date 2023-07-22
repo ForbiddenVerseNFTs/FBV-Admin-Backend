@@ -1,6 +1,4 @@
-import { Breadcrumb } from "flowbite-react"
-import { HiHome } from "react-icons/hi"
-import Layout from "../layout"
+import AppLayout from "@/src/layout"
 
 export default function Dashboard() {
   return (
@@ -9,7 +7,7 @@ export default function Dashboard() {
         <div className="mb-1 w-full">
           <div className="mb-4">
             <h1 className="text-xl font-semibold text-gray-900 dark:text-white sm:text-2xl">
-              Dashboard
+              This is the db page.
             </h1>
           </div>
         </div>
@@ -18,5 +16,16 @@ export default function Dashboard() {
   )
 }
 Dashboard.getLayout = function getLayout(page) {
-  return <Layout>{page}</Layout>
+  return (
+    <AppLayout
+      breadcumb={[
+        {
+          name: "Dashboard",
+          link: "/",
+        },
+      ]}
+    >
+      {page}
+    </AppLayout>
+  )
 }

@@ -12,7 +12,6 @@ const CustomInput = ({
   ...props
 }) => {
   const errorMessage = errors?.message
-  console.log("error message", errors)
   return (
     <div className="mb-4 flex flex-col gap-y-2">
       {label && <label htmlFor="email">{label}</label>}
@@ -20,7 +19,7 @@ const CustomInput = ({
         disabled={disabled}
         name={name}
         className={`
-        outline-none shadow-none focus:ring-0 border-2 p-3
+        outline-none shadow-none focus:ring-0 border-[1px] p-3 h-[50px] w-full
          ${
            errorMessage
              ? "!border-red-600 focus:!border-red-600 hover:border-red-600"

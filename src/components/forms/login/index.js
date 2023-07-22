@@ -3,20 +3,16 @@ import { Button, Checkbox, Label, TextInput } from "flowbite-react"
 import CustomInput from "../../input/Input"
 import { useForm } from "react-hook-form"
 import { useValidation } from "@/src/hooks/useValidation"
-import { loginUser } from "@/src/api/auth/auth"
 import { useRouter } from "next/router"
 
-const LoginForm = () => {
+const LoginForm = ({ onLogin }) => {
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm({ mode: "all" })
-  const router = useRouter()
-  const onSubmit = (data) => {
-    loginUser(data).then(() => {
-      router.push("/dashboard")
-    })
+  const onSubmit = async (data) => {
+    onLogin(data)
   }
   const { validateEmail, validatePassword } = useValidation()
   return (

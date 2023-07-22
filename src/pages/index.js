@@ -1,8 +1,24 @@
 import { Card } from "flowbite-react"
 import LoginForm from "../components/forms/login"
-import { getCookie } from "cookies-next"
+import { useLoginMutation } from "../store/api/authApi"
+import { setUserSession } from "../utils/tokenHelper"
+import { errorNotification } from "../components/notification"
+import { useRouter } from "next/router"
 
 const Index = function () {
+  const [loginToPlatform] = useLoginMutation()
+  const router = useRouter()
+  const handleLogin = async (data) => {
+    loginToPlatform(data)
+      .unwrap()
+      .then((response) => {
+        setUserSession(response.data)
+        router.push("/dashboard")
+      })
+      .catch((err) => {
+        errorNotification(err.data.message)
+      })
+  }
   return (
     <div className="flex flex-col items-center justify-center px-6 lg:h-screen lg:gap-y-12">
       <Card
@@ -12,27 +28,10 @@ const Index = function () {
         <h1 className="mb-3 text-2xl font-bold dark:text-white md:text-3xl">
           Sign In
         </h1>
-        <LoginForm />
+        <LoginForm onLogin={handleLogin} />
       </Card>
     </div>
   )
-}
-export const getServerSideProps = async ({ req, res }) => {
-  const cookie = getCookie("fbv-admin-session", {
-    req,
-    res,
-    maxAge: 60 * 6 * 24,
-  })
-  if (cookie) {
-    return {
-      redirect: {
-        permanent: false,
-        destination: "/dashboard",
-      },
-    }
-  }
-
-  return { props: {} }
 }
 
 export default Index
