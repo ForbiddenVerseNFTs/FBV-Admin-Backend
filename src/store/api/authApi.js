@@ -22,7 +22,22 @@ export const authApi = createApi({
         return data.message
       },
     }),
+    logout: builder.mutation({
+      query: () => {
+        return {
+          url: "/auth/logout",
+          method: "DELETE",
+        }
+      },
+      transformResponse: (response) => {
+        return response
+      },
+      transformErrorResponse: (error) => {
+        const data = error.data
+        return data.message
+      },
+    }),
   }),
 })
 
-export const { useLoginMutation } = authApi
+export const { useLoginMutation, useLogoutMutation } = authApi

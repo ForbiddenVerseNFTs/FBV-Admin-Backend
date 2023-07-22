@@ -147,6 +147,7 @@ export default function Orders() {
               current={pageData?.page}
               total={pageData?.totalDocs}
               onChange={onChange}
+              showSizeChanger={false}
             />
           </div>
         </>

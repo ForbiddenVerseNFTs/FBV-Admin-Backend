@@ -1,4 +1,5 @@
-import { getUserSession } from "@/src/utils/tokenHelper"
+import { useLogoutMutation } from "@/src/store/api/authApi"
+import { getUserSession, removeUserSession } from "@/src/utils/tokenHelper"
 import { Avatar, Button, Dropdown, Layout, Space } from "antd"
 import { useRouter } from "next/router"
 import { useEffect, useState } from "react"
@@ -8,13 +9,19 @@ const { Header } = Layout
 
 const Topbar = function () {
   const [user, setUser] = useState("")
-
+  const [logoutUser] = useLogoutMutation()
   useEffect(() => {
     const userDetails = getUserSession()
     if (userDetails) {
       setUser(userDetails)
     }
   }, [])
+  const router = useRouter()
+  const handleLogout = async () => {
+    const response = await logoutUser().unwrap()
+    removeUserSession()
+    router.push("/")
+  }
   const items = [
     {
       key: "1",
@@ -22,7 +29,7 @@ const Topbar = function () {
     },
     {
       key: "2",
-      label: <p>Logout</p>,
+      label: <p onClick={handleLogout}>Logout</p>,
     },
   ]
   return (

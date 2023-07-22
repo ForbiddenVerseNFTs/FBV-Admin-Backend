@@ -96,6 +96,7 @@ export default function Users() {
               showQuickJumper
               current={pageData?.page}
               total={pageData?.totalDocs}
+              showSizeChanger={false}
               onChange={onChange}
             />
           </div>

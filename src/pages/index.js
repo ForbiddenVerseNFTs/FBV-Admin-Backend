@@ -12,11 +12,15 @@ const Index = function () {
     loginToPlatform(data)
       .unwrap()
       .then((response) => {
+        if (response.data.role !== "Admin") {
+          errorNotification("You have no rights to access this page.")
+          return
+        }
         setUserSession(response.data)
         router.push("/dashboard")
       })
       .catch((err) => {
-        errorNotification(err.data.message)
+        errorNotification(err)
       })
   }
   return (

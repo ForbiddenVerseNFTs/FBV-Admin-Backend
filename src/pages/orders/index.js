@@ -103,6 +103,14 @@ export default function Orders() {
                 Purchased
               </Button>
               <Button
+                onClick={() => setFilter("Ordered")}
+                className={`btn-filter ${
+                  filter === "Ordered" && "bg-green-500 !text-white"
+                }`}
+              >
+                Ordered
+              </Button>
+              <Button
                 onClick={() => setFilter("Dispatched")}
                 className={`btn-filter ${
                   filter === "Dispatched" && "bg-green-500 !text-white"
@@ -139,6 +147,7 @@ export default function Orders() {
               current={pageData?.page}
               total={pageData?.totalDocs}
               onChange={onChange}
+              showSizeChanger={false}
             />
           </div>
         </>
