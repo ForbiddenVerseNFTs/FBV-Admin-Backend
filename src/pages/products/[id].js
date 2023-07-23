@@ -37,6 +37,7 @@ export default function ViewOrder() {
       currency: items.currency,
       shipping: items.shipping,
     }
+
     updateProduct({
       id: String(id),
       data: formData,
